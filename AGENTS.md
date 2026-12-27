@@ -11,7 +11,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Warp:     `python -X utf8 tools/debug/warp.py <name> [--title] [--cue build/x.cue]` (`--list`; `--all` regens states + shots in work/qa/warp; raw: `--script tools/debug/warp.lua --var SCENE=<D_SCE slot>`; never ask the user to play to a scene). Flow notes: `docs/re/flow.md`
 - Release:  `python -X utf8 tools/release.py --version X.Y [--force]` (all gates -> release/*.xdelta + zip; README from `docs/release-readme.md`; never publish without the user)
 - Story pass: `python -X utf8 tools/story.py` -> `work/qa/story/chapters/` (73 chapters; don't regenerate after reviews, verdicts are hashed)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original disc: `rom/Seireiki Rayblade (Japan).cue` + Track 1 (MODE2 data) + Track 2 (audio) (gitignored; SHA-1s in `rom.sha1`, checked by `tools/check_rom.py`).
